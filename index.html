@@ -54,7 +54,8 @@ footer{text-align:center;padding:25px;color:#718096}
 
 <section class="grid" id="modules"></section>
 
-<section class="section">
+<section class="section" id="flatsSection" style="display:none">
+<button class="secondary" onclick="document.getElementById('flatsSection').style.display='none';document.getElementById('modules').style.display='grid'">← Dashboard પર પાછા જાઓ</button>
 <h2>🏠 B Tower – Members & Flats Register</h2>
 <p>કુલ ફ્લેટ: <b>28</b> | માસિક મેન્ટેનન્સ: <b>₹500 પ્રતિ ફ્લેટ</b></p>
 
@@ -127,7 +128,8 @@ modules:[
 ["🚪","Visitors","Visitor entry management"],
 ["🛠️","Complaints","Manage resident complaints"],
 ["📢","Notices","Society news and meetings"],
-["📊","Accounts","Income and expenses"]]},
+["📊","Accounts","Income and expenses"],
+["👥","Members & Flats","Owner, tenant and flat register","flats"]]},
 gu:{
 welcome:"સ્માર્ટ સોસાયટીમાં આપનું સ્વાગત છે",
 subtitle:"તમારી સોસાયટીનું સંચાલન એક જ જગ્યાએ.",
@@ -137,7 +139,8 @@ modules:[
 ["🚪","મુલાકાતીઓ","મુલાકાતીની નોંધ"],
 ["🛠️","ફરિયાદો","રહેવાસીઓની ફરિયાદો"],
 ["📢","નોટિસ","સમાચાર અને મિટિંગ"],
-["📊","હિસાબ","આવક અને ખર્ચ"]]},
+["📊","હિસાબ","આવક અને ખર્ચ"],
+["👥","સભ્યો અને ફ્લેટ રજિસ્ટર","માલિક, ભાડુઆત અને ફ્લેટની માહિતી","flats"]]},
 hi:{
 welcome:"स्मार्ट सोसाइटी में आपका स्वागत है",
 subtitle:"अपनी सोसाइटी का प्रबंधन एक ही जगह करें।",
@@ -147,15 +150,20 @@ modules:[
 ["🚪","आगंतुक","आगंतुकों की एंट्री"],
 ["🛠️","शिकायतें","निवासियों की शिकायतें"],
 ["📢","सूचनाएं","समाचार और बैठकें"],
-["📊","लेखा","आय और खर्च"]]}
+["📊","लेखा","आय और खर्च"],
+["👥","सदस्य और फ्लैट रजिस्टर","मालिक, किरायेदार और फ्लैट की जानकारी","flats"]]}
 };
-
+function openFlats(){
+document.getElementById("modules").style.display="none";
+document.getElementById("flatsSection").style.display="block";
+document.getElementById("flatsSection").scrollIntoView({behavior:"smooth"});
+}
 function changeLanguage(){
 const d=translations[document.getElementById("language").value];
 document.getElementById("welcome").textContent=d.welcome;
 document.getElementById("subtitle").textContent=d.subtitle;
 document.getElementById("modules").innerHTML=d.modules.map(x=>
-`<div class="card"><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
+`<div class="card" ${x[3]==="flats"?'onclick="openFlats()" style="cursor:pointer"':''}><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
 ).join("");
 }
 
