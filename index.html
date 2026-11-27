@@ -365,16 +365,6 @@ closeForm();
 renderFlats();
 alert("ફ્લેટની માહિતી સાચવાઈ ગઈ.");
 }
-function renderFlats(){
-const d=translations[document.getElementById("language").value];
-const q=document.getElementById("search").value.toLowerCase();
-const filter=document.getElementById("filter").value;
-
-const rows=flats.filter(f=>{
-const match=(f.id+" "+f.owner+" "+f.tenant).toLowerCase().includes(q);
-return match&&(filter==="all"||f.status===filter);
-});
-
 document.getElementById("flatRows").innerHTML=rows.map(f=>{
 const resident=f.status==="tenant"?f.tenant:f.status==="owner"?f.owner:d.vacantStatus;
 const status=f.status==="tenant"?d.tenantStatus:f.status==="owner"?d.ownerStatus:d.vacantStatus;
@@ -388,9 +378,6 @@ return `<tr>
 <td><button onclick="editFlat('${f.id}')">${d.edit}</button></td>
 </tr>`;
 }).join("");
-
-document.getElementById("tenantCount").textContent=flats.filter(f=>f.status==="tenant").length;
-document.getElementById("total").textContent="₹"+(flats.length*500).toLocaleString("en-IN");
 }
 function closeForm(){
 document.getElementById("formBox").style.display="none";
