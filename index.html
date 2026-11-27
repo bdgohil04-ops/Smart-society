@@ -55,36 +55,37 @@ footer{text-align:center;padding:25px;color:#718096}
 <section class="grid" id="modules"></section>
 
 <section class="section" id="flatsSection" style="display:none">
-<button class="secondary" onclick="document.getElementById('flatsSection').style.display='none';document.getElementById('modules').style.display='grid'">← Dashboard પર પાછા જાઓ</button>
-<h2>🏠 B Tower – Members & Flats Register</h2>
-<p>કુલ ફ્લેટ: <b>28</b> | માસિક મેન્ટેનન્સ: <b>₹500 પ્રતિ ફ્લેટ</b></p>
+<button class="secondary" id="backButton" onclick="document.getElementById('flatsSection').style.display='none';document.getElementById('modules').style.display='grid'">← Dashboard પર પાછા જાઓ</button>
+<h2 id="registerTitle">🏠 B Tower – Members & Flats Register</h2>
+<p id="registerSummary">કુલ ફ્લેટ: <b>28</b> | માસિક મેન્ટેનન્સ: <b>₹500 પ્રતિ ફ્લેટ</b></p>
 
 <div class="controls">
-<input id="search" placeholder="ફ્લેટ નંબર અથવા નામ શોધો..." oninput="renderFlats()">
+<input id="search" data-i18n="searchPlaceholder" placeholder="ફ્લેટ નંબર અથવા નામ શોધો..." oninput="renderFlats()">
+
 <select id="filter" onchange="renderFlats()">
-<option value="all">બધા ફ્લેટ</option>
-<option value="owner">માલિક રહે છે</option>
-<option value="tenant">ભાડુઆત રહે છે</option>
-<option value="vacant">ખાલી ફ્લેટ</option>
+<option value="all" id="filterAll">બધા ફ્લેટ</option>
+<option value="owner" id="filterOwner">માલિક રહે છે</option>
+<option value="tenant" id="filterTenant">ભાડુઆત રહે છે</option>
+<option value="vacant" id="filterVacant">ખાલી ફ્લેટ</option>
 </select>
 </div>
 
 <div class="grid">
-<div class="card"><h3>કુલ ફ્લેટ</h3><b>28</b></div>
-<div class="card"><h3>માસિક મેન્ટેનન્સ</h3><b id="total">₹14,000</b></div>
-<div class="card"><h3>ભાડે આપેલા</h3><b id="tenantCount">0</b></div>
+<div class="card"><h3 id="totalFlatsLabel">કુલ ફ્લેટ</h3><b>28</b></div>
+<div class="card"><h3 id="maintenanceLabel">માસિક મેન્ટેનન્સ</h3><b id="total">₹14,000</b></div>
+<div class="card"><h3 id="tenantCountLabel">ભાડે આપેલા</h3><b id="tenantCount">0</b></div>
 </div>
 
 <div class="table-wrap">
 <table>
 <thead>
 <tr>
-<th>ફ્લેટ</th>
-<th>માલિક</th>
-<th>રહેવાસી</th>
-<th>સ્થિતિ</th>
-<th>મેન્ટેનન્સ</th>
-<th>કાર્ય</th>
+<th id="thFlat">ફ્લેટ</th>
+<th id="thOwner">માલિક</th>
+<th id="thResident">રહેવાસી</th>
+<th id="thStatus">સ્થિતિ</th>
+<th id="thMaintenance">મેન્ટેનન્સ</th>
+<th id="thAction">કાર્ય</th>
 </tr>
 </thead>
 <tbody id="flatRows"></tbody>
@@ -122,6 +123,29 @@ const translations={
 en:{
 welcome:"Welcome to Smart Society",
 subtitle:"Manage your society in one place.",
+  registerTitle:"🏠 B Tower – Members & Flats Register",
+  searchPlaceholder:"Search flat number or name...",
+  filterAll:"All Flats",
+filterOwner:"Owner Occupied",
+filterTenant:"Tenant Occupied",
+filterVacant:"Vacant Flats",
+  thFlat:"Flat",
+thOwner:"Owner",
+thResident:"Resident",
+thStatus:"Status",
+thMaintenance:"Maintenance",
+thAction:"Action",
+  ownerStatus:"Owner",
+tenantStatus:"Tenant",
+vacantStatus:"Vacant",
+edit:"Edit",
+backButton:"← Back to Dashboard",
+totalFlats:"Total Flats",
+monthlyMaintenance:"Monthly Maintenance",
+perFlat:"per flat",
+  totalFlatsLabel:"Total Flats",
+maintenanceLabel:"Monthly Maintenance",
+tenantCountLabel:"Rented Flats",
 modules:[
 ["💰","Maintenance","Manage bills and payments"],
 ["📋","Defaulters","Pending payment records"],
@@ -133,6 +157,29 @@ modules:[
 gu:{
 welcome:"સ્માર્ટ સોસાયટીમાં આપનું સ્વાગત છે",
 subtitle:"તમારી સોસાયટીનું સંચાલન એક જ જગ્યાએ.",
+  registerTitle:"🏠 B Tower – સભ્યો અને ફ્લેટ રજિસ્ટર",
+  searchPlaceholder:"ફ્લેટ નંબર અથવા નામ શોધો...",
+  filterAll:"બધા ફ્લેટ",
+filterOwner:"માલિક રહે છે",
+filterTenant:"ભાડુઆત રહે છે",
+filterVacant:"ખાલી ફ્લેટ",
+  thFlat:"ફ્લેટ",
+thOwner:"માલિક",
+thResident:"રહેવાસી",
+thStatus:"સ્થિતિ",
+thMaintenance:"મેન્ટેનન્સ",
+thAction:"કાર્ય",
+  ownerStatus:"માલિક",
+tenantStatus:"ભાડુઆત",
+vacantStatus:"ખાલી",
+edit:"એડિટ કરો",
+backButton:"← ડેશબોર્ડ પર પાછા જાઓ",
+totalFlats:"કુલ ફ્લેટ",
+monthlyMaintenance:"માસિક મેન્ટેનન્સ",
+perFlat:"પ્રતિ ફ્લેટ",
+  totalFlatsLabel:"કુલ ફ્લેટ",
+maintenanceLabel:"માસિક મેન્ટેનન્સ",
+tenantCountLabel:"ભાડે આપેલા",
 modules:[
 ["💰","મેન્ટેનન્સ","બિલ અને પેમેન્ટ"],
 ["📋","બાકી રકમ","બાકી પેમેન્ટની માહિતી"],
@@ -144,6 +191,29 @@ modules:[
 hi:{
 welcome:"स्मार्ट सोसाइटी में आपका स्वागत है",
 subtitle:"अपनी सोसाइटी का प्रबंधन एक ही जगह करें।",
+  registerTitle:"🏠 B Tower – सदस्य और फ्लैट रजिस्टर",
+  searchPlaceholder:"फ्लैट नंबर या नाम खोजें...",
+  filterAll:"सभी फ्लैट",
+filterOwner:"मालिक रहते हैं",
+filterTenant:"किरायेदार रहते हैं",
+filterVacant:"खाली फ्लैट",
+ thFlat:"फ्लैट",
+thOwner:"मालिक",
+thResident:"निवासी",
+thStatus:"स्थिति",
+thMaintenance:"मेंटेनेंस",
+thAction:"कार्य", 
+  ownerStatus:"मालिक",
+tenantStatus:"किरायेदार",
+vacantStatus:"खाली",
+edit:"एडिट करें",
+backButton:"← डैशबोर्ड पर वापस जाएं",
+totalFlats:"कुल फ्लैट",
+monthlyMaintenance:"मासिक मेंटेनेंस",
+perFlat:"प्रति फ्लैट",
+  totalFlatsLabel:"कुल फ्लैट",
+maintenanceLabel:"मासिक मेंटेनेंस",
+tenantCountLabel:"किराये पर दिए गए फ्लैट",
 modules:[
 ["💰","मेंटेनेंस","बिल और भुगतान"],
 ["📋","बकाया राशि","लंबित भुगतान की जानकारी"],
@@ -162,6 +232,24 @@ function changeLanguage(){
 const d=translations[document.getElementById("language").value];
 document.getElementById("welcome").textContent=d.welcome;
 document.getElementById("subtitle").textContent=d.subtitle;
+  document.getElementById("registerTitle").textContent=d.registerTitle;
+document.getElementById("backButton").textContent=d.backButton;
+  document.getElementById("search").placeholder=d.searchPlaceholder;
+  document.getElementById("filterAll").textContent=d.filterAll;
+document.getElementById("filterOwner").textContent=d.filterOwner;
+document.getElementById("filterTenant").textContent=d.filterTenant;
+document.getElementById("filterVacant").textContent=d.filterVacant;
+  document.getElementById("thFlat").textContent=d.thFlat;
+document.getElementById("thOwner").textContent=d.thOwner;
+document.getElementById("thResident").textContent=d.thResident;
+document.getElementById("thStatus").textContent=d.thStatus;
+document.getElementById("thMaintenance").textContent=d.thMaintenance;
+document.getElementById("thAction").textContent=d.thAction;
+document.getElementById("registerSummary").innerHTML=
+`${d.totalFlats}: <b>28</b> | ${d.monthlyMaintenance}: <b>₹500 ${d.perFlat}</b>`;
+  document.getElementById("totalFlatsLabel").textContent=d.totalFlatsLabel;
+document.getElementById("maintenanceLabel").textContent=d.maintenanceLabel;
+document.getElementById("tenantCountLabel").textContent=d.tenantCountLabel;
 document.getElementById("modules").innerHTML=d.modules.map(x=>
 `<div class="card" ${x[3]==="flats"?'onclick="openFlats()" style="cursor:pointer"':''}><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
 ).join("");
@@ -199,25 +287,29 @@ localStorage.setItem("smartSocietyFlats",JSON.stringify(flats));
 }
 
 function renderFlats(){
+const d=translations[document.getElementById("language").value];
 const q=document.getElementById("search").value.toLowerCase();
 const filter=document.getElementById("filter").value;
+
 const rows=flats.filter(f=>{
-const resident=f.status==="tenant"?f.tenant:f.status==="owner"?f.owner:"";
 const match=(f.id+" "+f.owner+" "+f.tenant).toLowerCase().includes(q);
 return match&&(filter==="all"||f.status===filter);
 });
+
 document.getElementById("flatRows").innerHTML=rows.map(f=>{
-const resident=f.status==="tenant"?f.tenant:f.status==="owner"?f.owner:"ખાલી";
-const status=f.status==="tenant"?"ભાડુઆત":f.status==="owner"?"માલિક":"ખાલી";
+const resident=f.status==="tenant"?f.tenant:f.status==="owner"?f.owner:d.vacantStatus;
+const status=f.status==="tenant"?d.tenantStatus:f.status==="owner"?d.ownerStatus:d.vacantStatus;
+
 return `<tr>
 <td><b>B-${f.id}</b></td>
 <td>${safe(f.owner)||"-"}</td>
 <td>${safe(resident)||"-"}</td>
 <td class="status">${status}</td>
 <td>₹500</td>
-<td><button onclick="editFlat('${f.id}')">Edit</button></td>
+<td><button onclick="editFlat('${f.id}')">${d.edit}</button></td>
 </tr>`;
 }).join("");
+
 document.getElementById("tenantCount").textContent=flats.filter(f=>f.status==="tenant").length;
 document.getElementById("total").textContent="₹"+(flats.length*500).toLocaleString("en-IN");
 }
@@ -273,7 +365,33 @@ closeForm();
 renderFlats();
 alert("ફ્લેટની માહિતી સાચવાઈ ગઈ.");
 }
+function renderFlats(){
+const d=translations[document.getElementById("language").value];
+const q=document.getElementById("search").value.toLowerCase();
+const filter=document.getElementById("filter").value;
 
+const rows=flats.filter(f=>{
+const match=(f.id+" "+f.owner+" "+f.tenant).toLowerCase().includes(q);
+return match&&(filter==="all"||f.status===filter);
+});
+
+document.getElementById("flatRows").innerHTML=rows.map(f=>{
+const resident=f.status==="tenant"?f.tenant:f.status==="owner"?f.owner:d.vacantStatus;
+const status=f.status==="tenant"?d.tenantStatus:f.status==="owner"?d.ownerStatus:d.vacantStatus;
+
+return `<tr>
+<td><b>B-${f.id}</b></td>
+<td>${safe(f.owner)||"-"}</td>
+<td>${safe(resident)||"-"}</td>
+<td class="status">${status}</td>
+<td>₹500</td>
+<td><button onclick="editFlat('${f.id}')">${d.edit}</button></td>
+</tr>`;
+}).join("");
+
+document.getElementById("tenantCount").textContent=flats.filter(f=>f.status==="tenant").length;
+document.getElementById("total").textContent="₹"+(flats.length*500).toLocaleString("en-IN");
+}
 function closeForm(){
 document.getElementById("formBox").style.display="none";
 }
