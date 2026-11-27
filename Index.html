@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Society</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      color: #202b3c;
+    }
+    header {
+      background: #172b4d;
+      color: white;
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 23px; }
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+    main { padding: 22px; max-width: 1000px; margin: auto; }
+    .welcome { margin-bottom: 22px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      padding: 22px 14px;
+      border-radius: 13px;
+      box-shadow: 0 2px 10px #0000000d;
+      text-align: center;
+    }
+    .card .symbol { font-size: 30px; }
+    .card h3 { font-size: 16px; }
+    .card p { color: #65738a; font-size: 13px; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #718096;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏢 Smart Society</h1>
+    <select id="language" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="gu">ગુજરાતી</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2 id="welcome">Welcome to Smart Society</h2>
+      <p id="subtitle">Manage your society in one place.</p>
+    </section>
+
+    <section class="grid" id="modules"></section>
+  </main>
+
+  <footer>Smart Society © 2026</footer>
+
+  <script>
+    const translations = {
+      en: {
+        welcome: "Welcome to Smart Society",
+        subtitle: "Manage your society in one place.",
+        modules: [
+          ["💰", "Maintenance", "Manage bills and payments"],
+          ["📋", "Defaulters", "Pending payment records"],
+          ["🚪", "Visitors", "Visitor entry management"],
+          ["🛠️", "Complaints", "Manage resident complaints"],
+          ["📢", "Notices", "Society news and meetings"],
+          ["📊", "Accounts", "Income and expenses"]
+        ]
+      },
+      gu: {
+        welcome: "સ્માર્ટ સોસાયટીમાં આપનું સ્વાગત છે",
+        subtitle: "તમારી સોસાયટીનું સંચાલન એક જ જગ્યાએ.",
+        modules: [
+          ["💰", "મેન્ટેનન્સ", "બિલ અને પેમેન્ટ"],
+          ["📋", "બાકી રકમ", "બાકી પેમેન્ટની માહિતી"],
+          ["🚪", "મુલાકાતીઓ", "મુલાકાતીની નોંધ"],
+          ["🛠️", "ફરિયાદો", "રહેવાસીઓની ફરિયાદો"],
+          ["📢", "નોટિસ", "સમાચાર અને મિટિંગ"],
+          ["📊", "હિસાબ", "આવક અને ખર્ચ"]
+        ]
+      },
+      hi: {
+        welcome: "स्मार्ट सोसाइटी में आपका स्वागत है",
+        subtitle: "अपनी सोसाइटी का प्रबंधन एक ही जगह करें।",
+        modules: [
+          ["💰", "मेंटेनेंस", "बिल और भुगतान"],
+          ["📋", "बकाया राशि", "लंबित भुगतान की जानकारी"],
+          ["🚪", "आगंतुक", "आगंतुकों की एंट्री"],
+          ["🛠️", "शिकायतें", "निवासियों की शिकायतें"],
+          ["📢", "सूचनाएं", "समाचार और बैठकें"],
+          ["📊", "लेखा", "आय और खर्च"]
+        ]
+      }
+    };
+
+    function changeLanguage() {
+      const lang = document.getElementById("language").value;
+      const data = translations[lang];
+
+      document.getElementById("welcome").textContent = data.welcome;
+      document.getElementById("subtitle").textContent = data.subtitle;
+
+      document.getElementById("modules").innerHTML =
+        data.modules.map(item => `
+          <div class="card">
+            <div class="symbol">${item[0]}</div>
+            <h3>${item[1]}</h3>
+            <p>${item[2]}</p>
+          </div>
+        `).join("");
+    }
+
+    changeLanguage();
+  </script>
+</body>
+</html>
