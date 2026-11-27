@@ -2,136 +2,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Society</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f5f9;
-      color: #202b3c;
-    }
-    header {
-      background: #172b4d;
-      color: white;
-      padding: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    header h1 { margin: 0; font-size: 23px; }
-    select {
-      padding: 10px;
-      border-radius: 8px;
-      border: none;
-    }
-    main { padding: 22px; max-width: 1000px; margin: auto; }
-    .welcome { margin-bottom: 22px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 15px;
-    }
-    .card {
-      background: white;
-      padding: 22px 14px;
-      border-radius: 13px;
-      box-shadow: 0 2px 10px #0000000d;
-      text-align: center;
-    }
-    .card .symbol { font-size: 30px; }
-    .card h3 { font-size: 16px; }
-    .card p { color: #65738a; font-size: 13px; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #718096;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Society</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
+header{background:#172b4d;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px}
+select,input,button{padding:11px;border:1px solid #ccd3df;border-radius:8px;font-size:14px}
+main{padding:16px;max-width:1100px;margin:auto}
+.welcome{margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:white;padding:18px 10px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #0000000d}
+.card .symbol{font-size:28px}
+.card h3{font-size:15px}
+.card p{font-size:12px;color:#65738a}
+button{background:#172b4d;color:white;border:0;cursor:pointer;margin:3px}
+button.secondary{background:#e7edf6;color:#172b4d}
+button.danger{background:#b42318}
+.section{background:white;padding:15px;border-radius:12px;margin-top:18px}
+.section h2{margin-top:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.controls input{flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left;font-size:13px}
+.table-wrap{overflow-x:auto}
+.status{font-weight:bold;color:#176b42}
+small{color:#65738a}
+footer{text-align:center;padding:25px;color:#718096}
+#formBox{display:none;background:#f3f5f9;padding:14px;border-radius:10px;margin-top:12px}
+#formBox input,#formBox select{width:100%;margin:5px 0}
+</style>
 </head>
 <body>
-  <header>
-    <h1>🏢 Smart Society</h1>
-    <select id="language" onchange="changeLanguage()">
-      <option value="en">English</option>
-      <option value="gu">ગુજરાતી</option>
-      <option value="hi">हिन्दी</option>
-    </select>
-  </header>
 
-  <main>
-    <section class="welcome">
-      <h2 id="welcome">Welcome to Smart Society</h2>
-      <p id="subtitle">Manage your society in one place.</p>
-    </section>
+<header>
+<h1>🏢 Smart Society</h1>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="gu" selected>ગુજરાતી</option>
+<option value="hi">हिन्दी</option>
+</select>
+</header>
 
-    <section class="grid" id="modules"></section>
-  </main>
+<main>
+<section class="welcome">
+<h2 id="welcome">સ્માર્ટ સોસાયટીમાં આપનું સ્વાગત છે</h2>
+<p id="subtitle">તમારી સોસાયટીનું સંચાલન એક જ જગ્યાએ.</p>
+</section>
 
-  <footer>Smart Society © 2026</footer>
+<section class="grid" id="modules"></section>
 
-  <script>
-    const translations = {
-      en: {
-        welcome: "Welcome to Smart Society",
-        subtitle: "Manage your society in one place.",
-        modules: [
-          ["💰", "Maintenance", "Manage bills and payments"],
-          ["📋", "Defaulters", "Pending payment records"],
-          ["🚪", "Visitors", "Visitor entry management"],
-          ["🛠️", "Complaints", "Manage resident complaints"],
-          ["📢", "Notices", "Society news and meetings"],
-          ["📊", "Accounts", "Income and expenses"]
-        ]
-      },
-      gu: {
-        welcome: "સ્માર્ટ સોસાયટીમાં આપનું સ્વાગત છે",
-        subtitle: "તમારી સોસાયટીનું સંચાલન એક જ જગ્યાએ.",
-        modules: [
-          ["💰", "મેન્ટેનન્સ", "બિલ અને પેમેન્ટ"],
-          ["📋", "બાકી રકમ", "બાકી પેમેન્ટની માહિતી"],
-          ["🚪", "મુલાકાતીઓ", "મુલાકાતીની નોંધ"],
-          ["🛠️", "ફરિયાદો", "રહેવાસીઓની ફરિયાદો"],
-          ["📢", "નોટિસ", "સમાચાર અને મિટિંગ"],
-          ["📊", "હિસાબ", "આવક અને ખર્ચ"]
-        ]
-      },
-      hi: {
-        welcome: "स्मार्ट सोसाइटी में आपका स्वागत है",
-        subtitle: "अपनी सोसाइटी का प्रबंधन एक ही जगह करें।",
-        modules: [
-          ["💰", "मेंटेनेंस", "बिल और भुगतान"],
-          ["📋", "बकाया राशि", "लंबित भुगतान की जानकारी"],
-          ["🚪", "आगंतुक", "आगंतुकों की एंट्री"],
-          ["🛠️", "शिकायतें", "निवासियों की शिकायतें"],
-          ["📢", "सूचनाएं", "समाचार और बैठकें"],
-          ["📊", "लेखा", "आय और खर्च"]
-        ]
-      }
-    };
+<section class="section">
+<h2>🏠 B Tower – Members & Flats Register</h2>
+<p>કુલ ફ્લેટ: <b>28</b> | માસિક મેન્ટેનન્સ: <b>₹500 પ્રતિ ફ્લેટ</b></p>
 
-    function changeLanguage() {
-      const lang = document.getElementById("language").value;
-      const data = translations[lang];
+<div class="controls">
+<input id="search" placeholder="ફ્લેટ નંબર અથવા નામ શોધો..." oninput="renderFlats()">
+<select id="filter" onchange="renderFlats()">
+<option value="all">બધા ફ્લેટ</option>
+<option value="owner">માલિક રહે છે</option>
+<option value="tenant">ભાડુઆત રહે છે</option>
+<option value="vacant">ખાલી ફ્લેટ</option>
+</select>
+</div>
 
-      document.getElementById("welcome").textContent = data.welcome;
-      document.getElementById("subtitle").textContent = data.subtitle;
+<div class="grid">
+<div class="card"><h3>કુલ ફ્લેટ</h3><b>28</b></div>
+<div class="card"><h3>માસિક મેન્ટેનન્સ</h3><b id="total">₹14,000</b></div>
+<div class="card"><h3>ભાડે આપેલા</h3><b id="tenantCount">0</b></div>
+</div>
 
-      document.getElementById("modules").innerHTML =
-        data.modules.map(item => `
-          <div class="card">
-            <div class="symbol">${item[0]}</div>
-            <h3>${item[1]}</h3>
-            <p>${item[2]}</p>
-          </div>
-        `).join("");
-    }
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ફ્લેટ</th>
+<th>માલિક</th>
+<th>રહેવાસી</th>
+<th>સ્થિતિ</th>
+<th>મેન્ટેનન્સ</th>
+<th>કાર્ય</th>
+</tr>
+</thead>
+<tbody id="flatRows"></tbody>
+</table>
+</div>
 
-    changeLanguage();
-  </script>
+<div id="formBox">
+<h3 id="formTitle">ફ્લેટની માહિતી</h3>
+<input type="hidden" id="editFlat">
+<label>માલિકનું નામ</label>
+<input id="ownerName" placeholder="માલિકનું નામ">
+<input id="ownerPhone" placeholder="માલિકનો મોબાઇલ નંબર" type="tel">
+<label>ફ્લેટમાં કોણ રહે છે?</label>
+<select id="occupancy" onchange="toggleTenant()">
+<option value="owner">માલિક પોતે રહે છે</option>
+<option value="tenant">ભાડુઆત રહે છે</option>
+<option value="vacant">ફ્લેટ ખાલી છે</option>
+</select>
+<div id="tenantFields">
+<label>ભાડુઆતનું નામ</label>
+<input id="tenantName" placeholder="ભાડુઆતનું નામ">
+<input id="tenantPhone" placeholder="ભાડુઆતનો મોબાઇલ નંબર" type="tel">
+</div>
+<p>માસિક મેન્ટેનન્સ: ₹500</p>
+<button onclick="saveFlat()">માહિતી સાચવો</button>
+<button class="secondary" onclick="closeForm()">રદ કરો</button>
+</div>
+</section>
+
+<footer>Smart Society © 2026</footer>
+</main>
+
+<script>
+const translations={
+en:{
+welcome:"Welcome to Smart Society",
+subtitle:"Manage your society in one place.",
+modules:[
+["💰","Maintenance","Manage bills and payments"],
+["📋","Defaulters","Pending payment records"],
+["🚪","Visitors","Visitor entry management"],
+["🛠️","Complaints","Manage resident complaints"],
+["📢","Notices","Society news and meetings"],
+["📊","Accounts","Income and expenses"]]},
+gu:{
+welcome:"સ્માર્ટ સોસાયટીમાં આપનું સ્વાગત છે",
+subtitle:"તમારી સોસાયટીનું સંચાલન એક જ જગ્યાએ.",
+modules:[
+["💰","મેન્ટેનન્સ","બિલ અને પેમેન્ટ"],
+["📋","બાકી રકમ","બાકી પેમેન્ટની માહિતી"],
+["🚪","મુલાકાતીઓ","મુલાકાતીની નોંધ"],
+["🛠️","ફરિયાદો","રહેવાસીઓની ફરિયાદો"],
+["📢","નોટિસ","સમાચાર અને મિટિંગ"],
+["📊","હિસાબ","આવક અને ખર્ચ"]]},
+hi:{
+welcome:"स्मार्ट सोसाइटी में आपका स्वागत है",
+subtitle:"अपनी सोसाइटी का प्रबंधन एक ही जगह करें।",
+modules:[
+["💰","मेंटेनेंस","बिल और भुगतान"],
+["📋","बकाया राशि","लंबित भुगतान की जानकारी"],
+["🚪","आगंतुक","आगंतुकों की एंट्री"],
+["🛠️","शिकायतें","निवासियों की शिकायतें"],
+["📢","सूचनाएं","समाचार और बैठकें"],
+["📊","लेखा","आय और खर्च"]]}
+};
+
+function changeLanguage(){
+const d=translations[document.getElementById("language").value];
+document.getElementById("welcome").textContent=d.welcome;
+document.getElementById("subtitle").textContent=d.subtitle;
+document.getElementById("modules").innerHTML=d.modules.map(x=>
+`<div class="card"><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
+).join("");
+}
+
+const flats=[];
+for(let floor=1;floor<=7;floor++){
+for(let unit=1;unit<=4;unit++){
+const no= floor*100+100+unit;
+flats.push({
+id:String(no),
+owner:"",ownerPhone:"",
+tenant:"",tenantPhone:"",
+status:"vacant",
+rent:500,
+history:[]
+});
+}
+}
+
+function loadData(){
+try{
+const saved=JSON.parse(localStorage.getItem("smartSocietyFlats"));
+if(Array.isArray(saved)){
+saved.forEach(old=>{
+const f=flats.find(x=>x.id===old.id);
+if(f)Object.assign(f,old);
+});
+}
+}catch(e){console.log("Saved data could not be read");}
+}
+
+function storeData(){
+localStorage.setItem("smartSocietyFlats",JSON.stringify(flats));
+}
+
+function renderFlats(){
+const q=document.getElementById("search").value.toLowerCase();
+const filter=document.getElementById("filter").value;
+const rows=flats.filter(f=>{
+const resident=f.status==="tenant"?f.tenant:f.status==="owner"?f.owner:"";
+const match=(f.id+" "+f.owner+" "+f.tenant).toLowerCase().includes(q);
+return match&&(filter==="all"||f.status===filter);
+});
+document.getElementById("flatRows").innerHTML=rows.map(f=>{
+const resident=f.status==="tenant"?f.tenant:f.status==="owner"?f.owner:"ખાલી";
+const status=f.status==="tenant"?"ભાડુઆત":f.status==="owner"?"માલિક":"ખાલી";
+return `<tr>
+<td><b>B-${f.id}</b></td>
+<td>${safe(f.owner)||"-"}</td>
+<td>${safe(resident)||"-"}</td>
+<td class="status">${status}</td>
+<td>₹500</td>
+<td><button onclick="editFlat('${f.id}')">Edit</button></td>
+</tr>`;
+}).join("");
+document.getElementById("tenantCount").textContent=flats.filter(f=>f.status==="tenant").length;
+document.getElementById("total").textContent="₹"+(flats.length*500).toLocaleString("en-IN");
+}
+
+function safe(s){
+return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function editFlat(id){
+const f=flats.find(x=>x.id===id);
+document.getElementById("editFlat").value=id;
+document.getElementById("ownerName").value=f.owner;
+document.getElementById("ownerPhone").value=f.ownerPhone;
+document.getElementById("tenantName").value=f.tenant;
+document.getElementById("tenantPhone").value=f.tenantPhone;
+document.getElementById("occupancy").value=f.status;
+toggleTenant();
+document.getElementById("formTitle").textContent="ફ્લેટ B-"+id+" ની માહિતી";
+document.getElementById("formBox").style.display="block";
+document.getElementById("formBox").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleTenant(){
+document.getElementById("tenantFields").style.display=
+document.getElementById("occupancy").value==="tenant"?"block":"none";
+}
+
+function saveFlat(){
+const id=document.getElementById("editFlat").value;
+const f=flats.find(x=>x.id===id);
+if(!f)return;
+const newStatus=document.getElementById("occupancy").value;
+const newTenant=document.getElementById("tenantName").value.trim();
+if(newStatus==="tenant"&&!newTenant){
+alert("ભાડુઆતનું નામ લખો.");
+return;
+}
+if(f.status==="tenant"&&f.tenant&&
+(f.tenant!==newTenant||newStatus!=="tenant")){
+f.history.push({
+name:f.tenant,
+phone:f.tenantPhone,
+leftOn:new Date().toLocaleDateString("en-IN")
+});
+}
+f.owner=document.getElementById("ownerName").value.trim();
+f.ownerPhone=document.getElementById("ownerPhone").value.trim();
+f.tenant=newStatus==="tenant"?newTenant:"";
+f.tenantPhone=newStatus==="tenant"?document.getElementById("tenantPhone").value.trim():"";
+f.status=newStatus;
+storeData();
+closeForm();
+renderFlats();
+alert("ફ્લેટની માહિતી સાચવાઈ ગઈ.");
+}
+
+function closeForm(){
+document.getElementById("formBox").style.display="none";
+}
+
+changeLanguage();
+loadData();
+renderFlats();
+</script>
 </body>
 </html>
