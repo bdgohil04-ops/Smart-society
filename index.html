@@ -64,9 +64,9 @@ footer{text-align:center;padding:25px;color:#718096}
 
 <select id="filter" onchange="renderFlats()">
 <option value="all" id="filterAll">બધા ફ્લેટ</option>
-<option value="owner" id="ownerOption">માલિક પોતે રહે છે</option>
-<option value="tenant" <option value="tenant" id="tenantOption">ભાડુઆત રહે છે</option>
-<option value="vacant" id="vacantOption">ફ્લેટ ખાલી છે</option>
+<option value="owner" id="filterOwner">માલિક પોતે રહે છે</option>
+<option value="tenant" id="filterTenant">ભાડુઆત રહે છે</option>
+<option value="vacant" id="filterVacant">ફ્લેટ ખાલી છે</option>
 </select>
 </div>
 
@@ -100,9 +100,9 @@ footer{text-align:center;padding:25px;color:#718096}
 <input id="ownerPhone" placeholder="માલિકનો મોબાઇલ નંબર" type="tel" data-i18n="ownerPhonePlaceholder">
 <label id="occupancyLabel">ફ્લેટમાં કોણ રહે છે?</label>
 <select id="occupancy" onchange="toggleTenant()">
-<option value="owner">માલિક પોતે રહે છે</option>
-<option value="tenant">ભાડુઆત રહે છે</option>
-<option value="vacant">ફ્લેટ ખાલી છે</option>
+<option value="owner" id="occupancyOwnerOption">માલિક પોતે રહે છે</option>
+<option value="tenant" id="occupancyTenantOption">ભાડુઆત રહે છે</option>
+<option value="vacant" id="occupancyVacantOption">ફ્લેટ ખાલી છે</option>
 </select>
 <div id="tenantFields">
 <label id="tenantLabel">ભાડુઆતનું નામ</label>
@@ -294,6 +294,10 @@ document.getElementById("maintenanceLabel").textContent=d.maintenanceLabel;
 document.getElementById("tenantCountLabel").textContent=d.tenantCountLabel;
   document.getElementById("ownerLabel").textContent=d.ownerLabel;
 document.getElementById("tenantLabel").textContent=d.tenantLabel;
+  document.getElementById("occupancyLabel").textContent=d.occupancyLabel;
+document.getElementById("occupancyOwnerOption").textContent=d.ownerOption;
+document.getElementById("occupancyTenantOption").textContent=d.tenantOption;
+document.getElementById("occupancyVacantOption").textContent=d.vacantOption;
 document.getElementById("formTitle").textContent=d.formTitle;
 document.getElementById("ownerName").placeholder=d.ownerPlaceholder;
 document.getElementById("ownerPhone").placeholder=d.ownerPhonePlaceholder;
