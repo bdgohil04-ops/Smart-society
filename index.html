@@ -64,9 +64,9 @@ footer{text-align:center;padding:25px;color:#718096}
 
 <select id="filter" onchange="renderFlats()">
 <option value="all" id="filterAll">બધા ફ્લેટ</option>
-<option value="owner" id="filterOwner">માલિક રહે છે</option>
-<option value="tenant" id="filterTenant">ભાડુઆત રહે છે</option>
-<option value="vacant" id="filterVacant">ખાલી ફ્લેટ</option>
+<option value="owner" id="ownerOption">માલિક પોતે રહે છે</option>
+<option value="tenant" <option value="tenant" id="tenantOption">ભાડુઆત રહે છે</option>
+<option value="vacant" id="vacantOption">ફ્લેટ ખાલી છે</option>
 </select>
 </div>
 
@@ -95,23 +95,23 @@ footer{text-align:center;padding:25px;color:#718096}
 <div id="formBox">
 <h3 id="formTitle">ફ્લેટની માહિતી</h3>
 <input type="hidden" id="editFlat">
-<label>માલિકનું નામ</label>
-<input id="ownerName" placeholder="માલિકનું નામ">
-<input id="ownerPhone" placeholder="માલિકનો મોબાઇલ નંબર" type="tel">
-<label>ફ્લેટમાં કોણ રહે છે?</label>
+<label id="ownerLabel">માલિકનું નામ</label>
+<input id="ownerName" placeholder="માલિકનું નામ" data-i18n="ownerPlaceholder">
+<input id="ownerPhone" placeholder="માલિકનો મોબાઇલ નંબર" type="tel" data-i18n="ownerPhonePlaceholder">
+<label id="occupancyLabel">ફ્લેટમાં કોણ રહે છે?</label>
 <select id="occupancy" onchange="toggleTenant()">
 <option value="owner">માલિક પોતે રહે છે</option>
 <option value="tenant">ભાડુઆત રહે છે</option>
 <option value="vacant">ફ્લેટ ખાલી છે</option>
 </select>
 <div id="tenantFields">
-<label>ભાડુઆતનું નામ</label>
+<label id="tenantLabel">ભાડુઆતનું નામ</label>
 <input id="tenantName" placeholder="ભાડુઆતનું નામ">
 <input id="tenantPhone" placeholder="ભાડુઆતનો મોબાઇલ નંબર" type="tel">
 </div>
-<p>માસિક મેન્ટેનન્સ: ₹500</p>
-<button onclick="saveFlat()">માહિતી સાચવો</button>
-<button class="secondary" onclick="closeForm()">રદ કરો</button>
+<p id="formMaintenance">માસિક મેન્ટેનન્સ: ₹500</p>
+<button id="saveButton" onclick="saveFlat()">માહિતી સાચવો</button>
+<button class="secondary" id="cancelButton" onclick="closeForm()">રદ કરો</button>
 </div>
 </section>
 
@@ -146,6 +146,20 @@ perFlat:"per flat",
   totalFlatsLabel:"Total Flats",
 maintenanceLabel:"Monthly Maintenance",
 tenantCountLabel:"Rented Flats",
+  ownerLabel:"Owner Name",
+tenantLabel:"Tenant Name",
+occupancyLabel:"Who lives in this flat?",
+ownerPlaceholder:"Enter owner name",
+ownerPhonePlaceholder:"Owner mobile number",
+tenantPlaceholder:"Enter tenant name",
+tenantPhonePlaceholder:"Tenant mobile number",
+formMaintenance:"Monthly Maintenance: ₹500",
+saveButton:"Save Information",
+cancelButton:"Cancel",
+  formTitle:"Flat Details",
+  ownerOption:"Owner Occupied",
+tenantOption:"Tenant Occupied",
+vacantOption:"Flat is Vacant",
 modules:[
 ["💰","Maintenance","Manage bills and payments"],
 ["📋","Defaulters","Pending payment records"],
@@ -180,6 +194,20 @@ perFlat:"પ્રતિ ફ્લેટ",
   totalFlatsLabel:"કુલ ફ્લેટ",
 maintenanceLabel:"માસિક મેન્ટેનન્સ",
 tenantCountLabel:"ભાડે આપેલા",
+  ownerLabel:"માલિકનું નામ",
+tenantLabel:"ભાડુઆતનું નામ",
+occupancyLabel:"ફ્લેટમાં કોણ રહે છે?",
+ownerPlaceholder:"માલિકનું નામ લખો",
+ownerPhonePlaceholder:"માલિકનો મોબાઇલ નંબર",
+tenantPlaceholder:"ભાડુઆતનું નામ લખો",
+tenantPhonePlaceholder:"ભાડુઆતનો મોબાઇલ નંબર",
+formMaintenance:"માસિક મેન્ટેનન્સ: ₹500",
+saveButton:"માહિતી સાચવો",
+cancelButton:"રદ કરો",
+  formTitle:"ફ્લેટની માહિતી",
+  ownerOption:"માલિક પોતે રહે છે",
+tenantOption:"ભાડુઆત રહે છે",
+vacantOption:"ફ્લેટ ખાલી છે",
 modules:[
 ["💰","મેન્ટેનન્સ","બિલ અને પેમેન્ટ"],
 ["📋","બાકી રકમ","બાકી પેમેન્ટની માહિતી"],
@@ -214,6 +242,20 @@ perFlat:"प्रति फ्लैट",
   totalFlatsLabel:"कुल फ्लैट",
 maintenanceLabel:"मासिक मेंटेनेंस",
 tenantCountLabel:"किराये पर दिए गए फ्लैट",
+  ownerLabel:"मालिक का नाम",
+tenantLabel:"किरायेदार का नाम",
+occupancyLabel:"इस फ्लैट में कौन रहता है?",
+ownerPlaceholder:"मालिक का नाम लिखें",
+ownerPhonePlaceholder:"मालिक का मोबाइल नंबर",
+tenantPlaceholder:"किरायेदार का नाम लिखें",
+tenantPhonePlaceholder:"किरायेदार का मोबाइल नंबर",
+formMaintenance:"मासिक मेंटेनेंस: ₹500",
+saveButton:"जानकारी सेव करें",
+cancelButton:"रद्द करें",
+  formTitle:"फ्लैट की जानकारी",
+  ownerOption:"मालिक खुद रहते हैं",
+tenantOption:"किरायेदार रहते हैं",
+vacantOption:"फ्लैट खाली है",
 modules:[
 ["💰","मेंटेनेंस","बिल और भुगतान"],
 ["📋","बकाया राशि","लंबित भुगतान की जानकारी"],
@@ -250,6 +292,19 @@ document.getElementById("registerSummary").innerHTML=
   document.getElementById("totalFlatsLabel").textContent=d.totalFlatsLabel;
 document.getElementById("maintenanceLabel").textContent=d.maintenanceLabel;
 document.getElementById("tenantCountLabel").textContent=d.tenantCountLabel;
+  document.getElementById("ownerLabel").textContent=d.ownerLabel;
+document.getElementById("tenantLabel").textContent=d.tenantLabel;
+document.getElementById("occupancyLabel").textContent=d.occupancyLabel;
+document.getElementById("ownerName").placeholder=d.ownerPlaceholder;
+document.getElementById("ownerPhone").placeholder=d.ownerPhonePlaceholder;
+document.getElementById("tenantName").placeholder=d.tenantPlaceholder;
+document.getElementById("tenantPhone").placeholder=d.tenantPhonePlaceholder;
+document.getElementById("formMaintenance").textContent=d.formMaintenance;
+document.getElementById("saveButton").textContent=d.saveButton;
+document.getElementById("cancelButton").textContent=d.cancelButton;
+  document.getElementById("ownerOption").textContent=d.ownerOption;
+document.getElementById("tenantOption").textContent=d.tenantOption;
+document.getElementById("vacantOption").textContent=d.vacantOption;
 document.getElementById("modules").innerHTML=d.modules.map(x=>
 `<div class="card" ${x[3]==="flats"?'onclick="openFlats()" style="cursor:pointer"':''}><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
 ).join("");
@@ -329,7 +384,8 @@ document.getElementById("tenantName").value=f.tenant;
 document.getElementById("tenantPhone").value=f.tenantPhone;
 document.getElementById("occupancy").value=f.status;
 toggleTenant();
-document.getElementById("formTitle").textContent="ફ્લેટ B-"+id+" ની માહિતી";
+const d=translations[document.getElementById("language").value];
+document.getElementById("formTitle").textContent=d.formTitle+" B-"+id;
 document.getElementById("formBox").style.display="block";
 document.getElementById("formBox").scrollIntoView({behavior:"smooth"});
 }
@@ -340,13 +396,14 @@ document.getElementById("occupancy").value==="tenant"?"block":"none";
 }
 
 function saveFlat(){
+const d=translations[document.getElementById("language").value];
 const id=document.getElementById("editFlat").value;
 const f=flats.find(x=>x.id===id);
 if(!f)return;
 const newStatus=document.getElementById("occupancy").value;
 const newTenant=document.getElementById("tenantName").value.trim();
 if(newStatus==="tenant"&&!newTenant){
-alert("ભાડુઆતનું નામ લખો.");
+alert(document.getElementById("language").value==="en"?"Please enter tenant name.":document.getElementById("language").value==="hi"?"किरायेदार का नाम लिखें।":"ભાડુઆતનું નામ લખો.");
 return;
 }
 if(f.status==="tenant"&&f.tenant&&
@@ -365,7 +422,7 @@ f.status=newStatus;
 storeData();
 closeForm();
 renderFlats();
-alert("ફ્લેટની માહિતી સાચવાઈ ગઈ.");
+alert(document.getElementById("language").value==="en"?"Flat information saved successfully.":document.getElementById("language").value==="hi"?"फ्लैट की जानकारी सेव हो गई।":"ફ્લેટની માહિતી સાચવાઈ ગઈ.");
 }
 
 function closeForm(){
