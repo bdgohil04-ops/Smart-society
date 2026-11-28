@@ -253,6 +253,8 @@ document.getElementById("tenantCountLabel").textContent=d.tenantCountLabel;
 document.getElementById("modules").innerHTML=d.modules.map(x=>
 `<div class="card" ${x[3]==="flats"?'onclick="openFlats()" style="cursor:pointer"':''}><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
 ).join("");
+
+renderFlats();
 }
 
 const flats=[];
@@ -365,20 +367,7 @@ closeForm();
 renderFlats();
 alert("ફ્લેટની માહિતી સાચવાઈ ગઈ.");
 }
-document.getElementById("flatRows").innerHTML=rows.map(f=>{
-const resident=f.status==="tenant"?f.tenant:f.status==="owner"?f.owner:d.vacantStatus;
-const status=f.status==="tenant"?d.tenantStatus:f.status==="owner"?d.ownerStatus:d.vacantStatus;
 
-return `<tr>
-<td><b>B-${f.id}</b></td>
-<td>${safe(f.owner)||"-"}</td>
-<td>${safe(resident)||"-"}</td>
-<td class="status">${status}</td>
-<td>₹500</td>
-<td><button onclick="editFlat('${f.id}')">${d.edit}</button></td>
-</tr>`;
-}).join("");
-}
 function closeForm(){
 document.getElementById("formBox").style.display="none";
 }
