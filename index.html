@@ -306,9 +306,6 @@ document.getElementById("tenantPhone").placeholder=d.tenantPhonePlaceholder;
 document.getElementById("formMaintenance").textContent=d.formMaintenance;
 document.getElementById("saveButton").textContent=d.saveButton;
 document.getElementById("cancelButton").textContent=d.cancelButton;
-  document.getElementById("ownerOption").textContent=d.ownerOption;
-document.getElementById("tenantOption").textContent=d.tenantOption;
-document.getElementById("vacantOption").textContent=d.vacantOption;
 document.getElementById("modules").innerHTML=d.modules.map(x=>
 `<div class="card" ${x[3]==="flats"?'onclick="openFlats()" style="cursor:pointer"':''}><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
 ).join("");
