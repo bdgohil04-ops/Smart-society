@@ -114,6 +114,17 @@ footer{text-align:center;padding:25px;color:#718096}
 <button class="secondary" id="cancelButton" onclick="closeForm()">રદ કરો</button>
 </div>
 </section>
+  <section class="section" id="maintenanceSection" style="display:none">
+
+<button class="secondary" onclick="document.getElementById('maintenanceSection').style.display='none';document.getElementById('modules').style.display='grid'">
+← Dashboard પર પાછા જાઓ
+</button>
+
+<h2>💰 Maintenance Payment Management</h2>
+
+<p>Society Maintenance ની આવક અને ચુકવણીનું સંચાલન.</p>
+
+</section>
 
 <footer>Smart Society © 2026</footer>
 </main>
@@ -161,7 +172,7 @@ cancelButton:"Cancel",
 tenantOption:"Tenant Occupied",
 vacantOption:"Flat is Vacant",
 modules:[
-["💰","Maintenance","Manage bills and payments"],
+["💰","Maintenance","Manage bills and payments","maintenance"],
 ["📋","Defaulters","Pending payment records"],
 ["🚪","Visitors","Visitor entry management"],
 ["🛠️","Complaints","Manage resident complaints"],
@@ -209,7 +220,7 @@ cancelButton:"રદ કરો",
 tenantOption:"ભાડુઆત રહે છે",
 vacantOption:"ફ્લેટ ખાલી છે",
 modules:[
-["💰","મેન્ટેનન્સ","બિલ અને પેમેન્ટ"],
+["💰","જાળવણી","બિલ અને ચુકવણી","maintenance"],
 ["📋","બાકી રકમ","બાકી પેમેન્ટની માહિતી"],
 ["🚪","મુલાકાતીઓ","મુલાકાતીની નોંધ"],
 ["🛠️","ફરિયાદો","રહેવાસીઓની ફરિયાદો"],
@@ -257,7 +268,7 @@ cancelButton:"रद्द करें",
 tenantOption:"किरायेदार रहते हैं",
 vacantOption:"फ्लैट खाली है",
 modules:[
-["💰","मेंटेनेंस","बिल और भुगतान"],
+["💰","रखरखाव","बिल और भुगतान","maintenance"],
 ["📋","बकाया राशि","लंबित भुगतान की जानकारी"],
 ["🚪","आगंतुक","आगंतुकों की एंट्री"],
 ["🛠️","शिकायतें","निवासियों की शिकायतें"],
@@ -269,6 +280,11 @@ function openFlats(){
 document.getElementById("modules").style.display="none";
 document.getElementById("flatsSection").style.display="block";
 document.getElementById("flatsSection").scrollIntoView({behavior:"smooth"});
+}
+  function openMaintenance(){
+document.getElementById("modules").style.display="none";
+document.getElementById("maintenanceSection").style.display="block";
+document.getElementById("maintenanceSection").scrollIntoView({behavior:"smooth"});
 }
 function changeLanguage(){
 const d=translations[document.getElementById("language").value];
@@ -307,7 +323,7 @@ document.getElementById("formMaintenance").textContent=d.formMaintenance;
 document.getElementById("saveButton").textContent=d.saveButton;
 document.getElementById("cancelButton").textContent=d.cancelButton;
 document.getElementById("modules").innerHTML=d.modules.map(x=>
-`<div class="card" ${x[3]==="flats"?'onclick="openFlats()" style="cursor:pointer"':''}><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
+`<div class="card" ${x[3]==="flats"?'onclick="openFlats()" style="cursor:pointer"':x[3]==="maintenance"?'onclick="openMaintenance()" style="cursor:pointer"':''}><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
 ).join("");
 
 renderFlats();
