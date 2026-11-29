@@ -783,15 +783,19 @@ return;
 }
 
 const payments = JSON.parse(
-localStorage.getItem("smartSocietyPayments") || "[]"
-  const duplicate=payments.some(p=>p.flat===flat&&p.month===month);
+  localStorage.getItem("smartSocietyPayments") || "[]"
+);
+
+const duplicate = payments.some(
+  p => p.flat === flat && p.month === month
+);
 
 if(duplicate){
-  const proceed=confirm(
+  const proceed = confirm(
     "આ Flat અને Month માટે Payment Entry પહેલેથી છે. શું બીજી Entry કરવી છે? Partial Payment માટે OK દબાવો."
   );
 
-  if(!proceed)return;
+  if(!proceed) return;
 }
 );
 
