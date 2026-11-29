@@ -548,15 +548,28 @@ document.getElementById("modules").style.display="none";
 document.getElementById("flatsSection").style.display="block";
 document.getElementById("flatsSection").scrollIntoView({behavior:"smooth"});
 }
-
 function openMaintenance(){
 document.querySelector(".welcome").style.display="none";
 document.getElementById("modules").style.display="none";
 document.getElementById("flatsSection").style.display="none";
 document.getElementById("maintenanceSection").style.display="block";
+  loadMaintenanceFlats();
 document.getElementById("maintenanceSection").scrollIntoView({behavior:"smooth"});
 }
+function loadMaintenanceFlats(){
+const dropdown = document.getElementById("maintenanceFlat");
 
+if(!dropdown) return;
+
+dropdown.innerHTML = '<option value="">ફ્લેટ પસંદ કરો</option>';
+
+flats.forEach(flat=>{
+const option = document.createElement("option");
+option.value = flat.id;
+option.textContent = "B-" + flat.id;
+dropdown.appendChild(option);
+});
+}
 function changeLanguage(){
 const d=translations[document.getElementById("language").value];
 document.getElementById("welcome").textContent=d.welcome;
