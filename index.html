@@ -236,15 +236,8 @@ footer{text-align:center;padding:25px;color:#718096}
 <button class="secondary" id="cancelButton" onclick="closeForm()">રદ કરો</button>
 </div>
 </section>
-  <section class="section" id="maintenanceSection" style="display:none">
 
-<button class="secondary" onclick="document.getElementById('maintenanceSection').style.display='none';document.getElementById('modules').style.display='grid'">
-← Dashboard પર પાછા જાઓ
-</button>
-
-<h2>💰 Maintenance Payment Management</h2>
-
-<p>Society Maintenance ની આવક અને ચુકવણીનું સંચાલન.</p>
+<section class="section" id="maintenanceSection" style="display:none">
 
 <button class="secondary" onclick="document.getElementById('maintenanceSection').style.display='none';document.getElementById('modules').style.display='grid'">
 ← Dashboard પર પાછા જાઓ
@@ -496,11 +489,15 @@ document.getElementById("modules").style.display="none";
 document.getElementById("flatsSection").style.display="block";
 document.getElementById("flatsSection").scrollIntoView({behavior:"smooth"});
 }
-  function openMaintenance(){
+
+function openMaintenance(){
+document.querySelector(".welcome").style.display="none";
 document.getElementById("modules").style.display="none";
+document.getElementById("flatsSection").style.display="none";
 document.getElementById("maintenanceSection").style.display="block";
 document.getElementById("maintenanceSection").scrollIntoView({behavior:"smooth"});
 }
+
 function changeLanguage(){
 const d=translations[document.getElementById("language").value];
 document.getElementById("welcome").textContent=d.welcome;
