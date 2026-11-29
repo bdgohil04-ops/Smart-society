@@ -361,8 +361,8 @@ footer{text-align:center;padding:25px;color:#718096}
 
 </div>
 
-<button type="button" id="saveMaintenancePaymentButton">
-ચુકવણીની એન્ટ્રી સાચવો
+<button type="button" id="saveMaintenanceSettingsButton" onclick="saveMaintenanceSettings()">
+સેટિંગ્સ સાચવો
 </button>
 
 </div>
@@ -570,6 +570,40 @@ option.textContent = "B-" + flat.id;
 dropdown.appendChild(option);
 });
 }
+  loadMaintenanceSettings();
+function saveMaintenanceSettings(){
+const rate = document.getElementById("maintenanceRate").value;
+const dueDate = document.getElementById("maintenanceDueDate").value;
+
+if(rate === "" || Number(rate) < 0){
+alert("યોગ્ય Maintenance Amount લખો.");
+return;
+}
+
+const settings = {
+rate: Number(rate),
+dueDate: dueDate
+};
+
+localStorage.setItem(
+"smartSocietyMaintenanceSettings",
+JSON.stringify(settings)
+);
+
+alert("Maintenance Settings સફળતાપૂર્વક Save થઈ ગઈ.");
+}
+
+function loadMaintenanceSettings(){
+const saved = localStorage.getItem("smartSocietyMaintenanceSettings");
+
+if(!saved) return;
+
+const settings = JSON.parse(saved);
+
+document.getElementById("maintenanceRate").value = settings.rate;
+document.getElementById("maintenanceDueDate").value = settings.dueDate || "";
+}
+
 function changeLanguage(){
 const d=translations[document.getElementById("language").value];
 document.getElementById("welcome").textContent=d.welcome;
