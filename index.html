@@ -277,18 +277,18 @@ footer{text-align:center;padding:25px;color:#718096}
 ← Dashboard પર પાછા જાઓ
 </button>
 
-<h2>💰 Maintenance Management</h2>
-<p>Society Maintenance Billing, Collection અને Payment Records</p>
+<h2 id="maintenanceTitle">💰 Maintenance Management</h2>
+<p id="maintenanceSubtitle">Society Maintenance Billing, Collection અને Payment Records</p>
 
 
 <div class="grid maintenance-settings-grid">
   <div class="card maintenance-setting-card">
-    <h3>માસિક મેન્ટેનન્સ</h3>
+    <h3 id="monthlyRateLabel">માસિક મેન્ટેનન્સ</h3>
     <input type="number" id="maintenanceRate" value="500" min="0">
   </div>
 
   <div class="card maintenance-setting-card">
-    <h3>ચુકવણીની છેલ્લી તારીખ</h3>
+    <h3 id="dueDateLabel">ચુકવણીની છેલ્લી તારીખ</h3>
     <input type="date" id="maintenanceDueDate">
   </div>
 </div>
@@ -298,34 +298,34 @@ footer{text-align:center;padding:25px;color:#718096}
 <hr>
 <div class="maintenance-form">
 
-<h3>🧾 નવી Payment Entry</h3>
+<h3 id="newPaymentTitle">🧾 નવી Payment Entry</h3>
 
 <div class="maintenance-form-grid">
 
 <div class="maintenance-field">
-<label>ફ્લેટ નંબર</label>
+<label id="flatLabel">ફ્લેટ નંબર</label>
 <select id="maintenanceFlat">
-<option value="">ફ્લેટ પસંદ કરો</option>
+<option value="" id="maintenanceFlatOption">ફ્લેટ પસંદ કરો</option>
 </select>
 </div>
 
 <div class="maintenance-field">
-<label>કયા મહિનાનું મેન્ટેનન્સ?</label>
+<label id="paymentMonthLabel">કયા મહિનાનું મેન્ટેનન્સ?</label>
 <input type="month" id="maintenanceMonth">
 </div>
 
 <div class="maintenance-field">
-<label>કુલ બિલની રકમ</label>
-<input type="number" id="maintenanceBill" min="0" placeholder="કુલ રકમ">
+<label id="billAmountLabel">કુલ બિલની રકમ</label>
+<input type="number" id="maintenanceBill" min="0" placeholder="કુલ રકમ" data-i18n-placeholder="billAmount">
 </div>
 
 <div class="maintenance-field">
-<label>આજે મળેલી રકમ</label>
-<input type="number" id="maintenanceReceived" min="1" placeholder="ચુકવેલી રકમ">
+<label id="receivedAmountLabel">આજે મળેલી રકમ</label>
+<input type="number" id="maintenanceReceived" min="1" placeholder="ચુકવેલી રકમ" data-i18n-placeholder="receivedAmount">
 </div>
 
 <div class="maintenance-field">
-<label>Payment Method</label>
+<label id="paymentMethodLabel">Payment Method</label>
 <select id="maintenanceMethod">
 <option value="">ચુકવણીનો પ્રકાર પસંદ કરો</option>
 <option value="Cash">Cash / રોકડ</option>
@@ -340,17 +340,17 @@ footer{text-align:center;padding:25px;color:#718096}
 </div>
 
 <div class="maintenance-field">
-<label>Transaction ID / Cheque Number</label>
+<label id="referenceLabel">Transaction ID / Cheque Number</label>
 <input type="text" id="maintenanceReference" placeholder="જરૂર હોય તો નંબર લખો">
 </div>
 
 <div class="maintenance-field">
-<label>ચુકવણીની તારીખ</label>
+<label id="paymentDateLabel">ચુકવણીની તારીખ</label>
 <input type="date" id="maintenancePaymentDate">
 </div>
 
 <div class="maintenance-field">
-<label>નોંધ</label>
+<label id="remarksLabel">નોંધ</label>
 <input type="text" id="maintenanceRemarks" placeholder="વધારાની માહિતી">
 </div>
 
@@ -363,7 +363,28 @@ footer{text-align:center;padding:25px;color:#718096}
 </div>
 
 <hr>
+<h3 id="paymentHistoryTitle">📋 Payment History</h3>
 
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Receipt No.</th>
+<th>Flat</th>
+<th>Month</th>
+<th>Received</th>
+<th>Method</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="maintenancePaymentRows">
+<tr>
+<td colspan="7">હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.</td>
+</tr>
+</tbody>
+</table>
+</div>
 <thead>
 <tr>
 <th>Receipt No.</th>
@@ -511,6 +532,39 @@ cancelButton:"રદ કરો",
   ownerOption:"માલિક પોતે રહે છે",
 tenantOption:"ભાડુઆત રહે છે",
 vacantOption:"ફ્લેટ ખાલી છે",
+  maintenanceTitle:"મેન્ટેનન્સ મેનેજમેન્ટ",
+maintenanceSubtitle:"સોસાયટી મેન્ટેનન્સ બિલ, વસૂલાત અને ચુકવણીની નોંધ",
+monthlyRate:"માસિક મેન્ટેનન્સ",
+dueDate:"ચુકવણીની છેલ્લી તારીખ",
+saveSettings:"સેટિંગ્સ સાચવો",
+newPayment:"નવી ચુકવણીની એન્ટ્રી",
+selectFlat:"ફ્લેટ પસંદ કરો",
+paymentMonth:"ચુકવણીનો મહિનો",
+billAmount:"કુલ બિલની રકમ",
+receivedAmount:"મળેલી રકમ",
+paymentMethod:"ચુકવણીની રીત",
+reference:"રેફરન્સ નંબર",
+paymentDate:"ચુકવણીની તારીખ",
+remarks:"નોંધ",
+savePayment:"ચુકવણીની એન્ટ્રી સાચવો",
+paymentHistory:"ચુકવણીનો ઇતિહાસ",
+receiptNo:"રસીદ નંબર",
+flat:"ફ્લેટ",
+month:"મહિનો",
+received:"મળેલી રકમ",
+method:"ચુકવણીની રીત",
+date:"તારીખ",
+action:"કાર્ય",
+delete:"ડિલીટ કરો",
+noPayments:"હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.",
+deleteConfirm:"શું તમે આ ચુકવણીની એન્ટ્રી ડિલીટ કરવા માંગો છો?",
+deleteSuccess:"ચુકવણીની એન્ટ્રી સફળતાપૂર્વક ડિલીટ થઈ.",
+duplicateWarning:"આ ફ્લેટ અને મહિના માટે એન્ટ્રી પહેલેથી છે. બીજી એન્ટ્રી કરવી છે?",
+requiredError:"કૃપા કરીને બધી જરૂરી વિગતો ભરો.",
+amountError:"યોગ્ય બિલ અને ચુકવણીની રકમ લખો.",
+excessError:"ચુકવેલી રકમ બિલ કરતાં વધારે ન હોઈ શકે.",
+settingsSuccess:"મેન્ટેનન્સ સેટિંગ્સ સફળતાપૂર્વક સાચવાઈ.",
+paymentSuccess:"ચુકવણીની એન્ટ્રી સફળતાપૂર્વક સાચવાઈ.",
 modules:[
 ["💰","જાળવણી","બિલ અને ચુકવણી","maintenance"],
 ["📋","બાકી રકમ","બાકી પેમેન્ટની માહિતી"],
@@ -559,6 +613,39 @@ cancelButton:"रद्द करें",
   ownerOption:"मालिक खुद रहते हैं",
 tenantOption:"किरायेदार रहते हैं",
 vacantOption:"फ्लैट खाली है",
+  maintenanceTitle:"मेंटेनेंस प्रबंधन",
+maintenanceSubtitle:"सोसाइटी मेंटेनेंस बिल, वसूली और भुगतान का रिकॉर्ड",
+monthlyRate:"मासिक मेंटेनेंस",
+dueDate:"भुगतान की अंतिम तारीख",
+saveSettings:"सेटिंग्स सेव करें",
+newPayment:"नई भुगतान एंट्री",
+selectFlat:"फ्लैट चुनें",
+paymentMonth:"भुगतान का महीना",
+billAmount:"कुल बिल राशि",
+receivedAmount:"प्राप्त राशि",
+paymentMethod:"भुगतान का तरीका",
+reference:"रेफरेंस नंबर",
+paymentDate:"भुगतान की तारीख",
+remarks:"टिप्पणी",
+savePayment:"भुगतान एंट्री सेव करें",
+paymentHistory:"भुगतान का इतिहास",
+receiptNo:"रसीद नंबर",
+flat:"फ्लैट",
+month:"महीना",
+received:"प्राप्त राशि",
+method:"भुगतान का तरीका",
+date:"तारीख",
+action:"कार्य",
+delete:"डिलीट करें",
+noPayments:"अभी कोई भुगतान एंट्री नहीं है।",
+deleteConfirm:"क्या आप यह भुगतान एंट्री डिलीट करना चाहते हैं?",
+deleteSuccess:"भुगतान एंट्री सफलतापूर्वक डिलीट हो गई।",
+duplicateWarning:"इस फ्लैट और महीने की एंट्री पहले से मौजूद है। क्या दूसरी एंट्री करना चाहते हैं?",
+requiredError:"कृपया सभी जरूरी जानकारी भरें।",
+amountError:"सही बिल और प्राप्त राशि दर्ज करें।",
+excessError:"प्राप्त राशि बिल से अधिक नहीं हो सकती।",
+settingsSuccess:"मेंटेनेंस सेटिंग्स सफलतापूर्वक सेव हो गईं।",
+paymentSuccess:"भुगतान एंट्री सफलतापूर्वक सेव हो गई।",
 modules:[
 ["💰","रखरखाव","बिल और भुगतान","maintenance"],
 ["📋","बकाया राशि","लंबित भुगतान की जानकारी"],
@@ -587,7 +674,8 @@ const dropdown = document.getElementById("maintenanceFlat");
 
 if(!dropdown) return;
 
-dropdown.innerHTML = '<option value="">ફ્લેટ પસંદ કરો</option>';
+const d=translations[document.getElementById("language").value];
+dropdown.innerHTML='<option value="">'+d.selectFlat+'</option>';
 
 flats.forEach(flat=>{
 const option = document.createElement("option");
@@ -746,6 +834,23 @@ function changeLanguage(){
 const d=translations[document.getElementById("language").value];
 document.getElementById("welcome").textContent=d.welcome;
 document.getElementById("subtitle").textContent=d.subtitle;
+  document.getElementById("maintenanceTitle").textContent=d.maintenanceTitle;
+document.getElementById("maintenanceSubtitle").textContent=d.maintenanceSubtitle;
+  document.getElementById("monthlyRateLabel").textContent=d.monthlyRate;
+document.getElementById("dueDateLabel").textContent=d.dueDate;
+  document.getElementById("saveMaintenanceSettingsButton").textContent=d.saveSettings;
+  document.getElementById("newPaymentTitle").textContent=d.newPayment;
+  document.getElementById("flatLabel").textContent=d.flat;
+  document.getElementById("maintenanceFlatOption").textContent=d.selectFlat;
+document.getElementById("paymentMonthLabel").textContent=d.paymentMonth;
+document.getElementById("billAmountLabel").textContent=d.billAmount;
+document.getElementById("receivedAmountLabel").textContent=d.receivedAmount;
+document.getElementById("paymentMethodLabel").textContent=d.paymentMethod;
+document.getElementById("referenceLabel").textContent=d.reference;
+document.getElementById("paymentDateLabel").textContent=d.paymentDate;
+document.getElementById("remarksLabel").textContent=d.remarks;
+  document.getElementById("maintenanceBill").placeholder=d.billAmount;
+document.getElementById("maintenanceReceived").placeholder=d.receivedAmount;
   document.getElementById("registerTitle").textContent=d.registerTitle;
 document.getElementById("backButton").textContent=d.backButton;
   document.getElementById("search").placeholder=d.searchPlaceholder;
