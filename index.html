@@ -124,6 +124,96 @@ footer{text-align:center;padding:25px;color:#718096}
 
 <p>Society Maintenance ની આવક અને ચુકવણીનું સંચાલન.</p>
 
+<button class="secondary" onclick="document.getElementById('maintenanceSection').style.display='none';document.getElementById('modules').style.display='grid'">
+← Dashboard પર પાછા જાઓ
+</button>
+
+<h2>💰 Maintenance Management</h2>
+<p>Society Maintenance Billing, Collection અને Payment Records</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>માસિક મેન્ટેનન્સ</h3>
+    <input type="number" id="maintenanceRate" value="500" min="0">
+  </div>
+  <div class="card">
+    <h3>ચુકવણીની છેલ્લી તારીખ</h3>
+    <input type="date" id="maintenanceDueDate">
+  </div>
+</div>
+
+<button type="button" id="saveMaintenanceSettingsButton">
+સેટિંગ્સ સાચવો
+</button>
+
+<hr>
+
+<h3>🧾 નવી Payment Entry</h3>
+
+<label>ફ્લેટ નંબર</label>
+<select id="maintenanceFlat">
+  <option value="">ફ્લેટ પસંદ કરો</option>
+</select>
+
+<label>કયા મહિનાનું મેન્ટેનન્સ?</label>
+<input type="month" id="maintenanceMonth">
+
+<label>કુલ બિલની રકમ</label>
+<input type="number" id="maintenanceBill" min="0" placeholder="કુલ રકમ">
+
+<label>આજે મળેલી રકમ</label>
+<input type="number" id="maintenanceReceived" min="1" placeholder="ચુકવેલી રકમ">
+
+<label>Payment Method</label>
+<select id="maintenanceMethod">
+  <option value="">ચુકવણીનો પ્રકાર પસંદ કરો</option>
+  <option value="Cash">Cash / રોકડ</option>
+  <option value="UPI">UPI</option>
+  <option value="Bank Transfer">Bank Transfer</option>
+  <option value="NEFT">NEFT</option>
+  <option value="IMPS">IMPS</option>
+  <option value="RTGS">RTGS</option>
+  <option value="Cheque">Cheque</option>
+  <option value="Other">Other</option>
+</select>
+
+<label>Transaction ID / Cheque Number</label>
+<input type="text" id="maintenanceReference" placeholder="જરૂર હોય તો નંબર લખો">
+
+<label>ચુકવણીની તારીખ</label>
+<input type="date" id="maintenancePaymentDate">
+
+<label>નોંધ</label>
+<input type="text" id="maintenanceRemarks" placeholder="વધારાની માહિતી">
+
+<button type="button" id="saveMaintenancePaymentButton">
+ચુકવણીની એન્ટ્રી સાચવો
+</button>
+
+<hr>
+
+<h3>📋 Payment History</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Receipt No.</th>
+<th>Flat</th>
+<th>Month</th>
+<th>Received</th>
+<th>Method</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="maintenancePaymentRows">
+<tr>
+<td colspan="6">હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
 </section>
 
 <footer>Smart Society © 2026</footer>
