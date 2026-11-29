@@ -385,24 +385,6 @@ footer{text-align:center;padding:25px;color:#718096}
 </tbody>
 </table>
 </div>
-<thead>
-<tr>
-<th>Receipt No.</th>
-<th>Flat</th>
-<th>Month</th>
-<th>Received</th>
-<th>Method</th>
-<th>Date</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="maintenancePaymentRows">
-<tr>
-<td colspan="6">હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.</td>
-</tr>
-</tbody>
-</table>
-</div>
 
 </section>
 
@@ -684,7 +666,6 @@ option.textContent = "B-" + flat.id;
 dropdown.appendChild(option);
 });
 }
-  loadMaintenanceSettings();
 function saveMaintenanceSettings(){
 const rate = document.getElementById("maintenanceRate").value;
 const dueDate = document.getElementById("maintenanceDueDate").value;
@@ -1007,7 +988,7 @@ alert(document.getElementById("language").value==="en"?"Flat information saved s
 function closeForm(){
 document.getElementById("formBox").style.display="none";
 }
-
+loadMaintenanceSettings();
 changeLanguage();
 loadData();
 renderFlats();
