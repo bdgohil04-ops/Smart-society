@@ -430,6 +430,39 @@ cancelButton:"Cancel",
   ownerOption:"Owner Occupied",
 tenantOption:"Tenant Occupied",
 vacantOption:"Flat is Vacant",
+  maintenanceTitle:"Maintenance Management",
+maintenanceSubtitle:"Society Maintenance Billing, Collection and Payment Records",
+monthlyRate:"Monthly Maintenance",
+dueDate:"Payment Due Date",
+saveSettings:"Save Settings",
+newPayment:"New Payment Entry",
+selectFlat:"Select Flat",
+paymentMonth:"Payment Month",
+billAmount:"Bill Amount",
+receivedAmount:"Received Amount",
+paymentMethod:"Payment Method",
+reference:"Reference Number",
+paymentDate:"Payment Date",
+remarks:"Remarks",
+savePayment:"Save Payment Entry",
+paymentHistory:"Payment History",
+receiptNo:"Receipt No.",
+flat:"Flat",
+month:"Month",
+received:"Received",
+method:"Method",
+date:"Date",
+action:"Action",
+delete:"Delete",
+noPayments:"No payment entries yet.",
+deleteConfirm:"Are you sure you want to delete this payment?",
+deleteSuccess:"Payment entry deleted successfully.",
+duplicateWarning:"Payment entry already exists for this flat and month. Do you want to add another entry?",
+requiredError:"Please fill all required details.",
+amountError:"Enter a valid bill and received amount.",
+excessError:"Received amount cannot be greater than bill amount.",
+settingsSuccess:"Maintenance settings saved successfully.",
+paymentSuccess:"Payment entry saved successfully.",
 modules:[
 ["💰","Maintenance","Manage bills and payments","maintenance"],
 ["📋","Defaulters","Pending payment records"],
@@ -663,6 +696,15 @@ return;
 
 const payments = JSON.parse(
 localStorage.getItem("smartSocietyPayments") || "[]"
+  const duplicate=payments.some(p=>p.flat===flat&&p.month===month);
+
+if(duplicate){
+  const proceed=confirm(
+    "આ Flat અને Month માટે Payment Entry પહેલેથી છે. શું બીજી Entry કરવી છે? Partial Payment માટે OK દબાવો."
+  );
+
+  if(!proceed)return;
+}
 );
 
 const payment = {
