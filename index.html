@@ -794,11 +794,8 @@ if(duplicate){
   const proceed = confirm(
     "આ Flat અને Month માટે Payment Entry પહેલેથી છે. શું બીજી Entry કરવી છે? Partial Payment માટે OK દબાવો."
   );
-
   if(!proceed) return;
 }
-);
-
 const payment = {
 receipt: "SM-" + Date.now(),
 flat: flat,
