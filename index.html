@@ -292,15 +292,10 @@ footer{text-align:center;padding:25px;color:#718096}
     <input type="date" id="maintenanceDueDate">
   </div>
 </div>
-
-
-<button type="button" id="saveMaintenanceSettingsButton">
+<button type="button" id="saveMaintenanceSettingsButton" onclick="saveMaintenanceSettings()">
 સેટિંગ્સ સાચવો
 </button>
-
 <hr>
-
-
 <div class="maintenance-form">
 
 <h3>🧾 નવી Payment Entry</h3>
@@ -361,8 +356,8 @@ footer{text-align:center;padding:25px;color:#718096}
 
 </div>
 
-<button type="button" id="saveMaintenanceSettingsButton" onclick="saveMaintenanceSettings()">
-સેટિંગ્સ સાચવો
+<button type="button" id="saveMaintenancePaymentButton" onclick="saveMaintenancePayment()">
+ચુકવણીની એન્ટ્રી સાચવો
 </button>
 
 </div>
@@ -602,6 +597,67 @@ const settings = JSON.parse(saved);
 
 document.getElementById("maintenanceRate").value = settings.rate;
 document.getElementById("maintenanceDueDate").value = settings.dueDate || "";
+}
+
+function saveMaintenancePayment(){
+
+const flat = document.getElementById("maintenanceFlat").value;
+const month = document.getElementById("maintenanceMonth").value;
+const bill = Number(document.getElementById("maintenanceBill").value);
+const received = Number(document.getElementById("maintenanceReceived").value);
+const method = document.getElementById("maintenanceMethod").value;
+const reference = document.getElementById("maintenanceReference").value.trim();
+const date = document.getElementById("maintenancePaymentDate").value;
+const remarks = document.getElementById("maintenanceRemarks").value.trim();
+
+if(!flat || !month || !method || !date){
+alert("કૃપા કરીને બધી જરૂરી વિગતો ભરો.");
+return;
+}
+
+if(bill <= 0 || received <= 0){
+alert("Bill અને Received Amount યોગ્ય લખો.");
+return;
+}
+
+if(received > bill){
+alert("ચુકવેલી રકમ કુલ બિલ કરતાં વધારે ન હોઈ શકે.");
+return;
+}
+
+const payments = JSON.parse(
+localStorage.getItem("smartSocietyPayments") || "[]"
+);
+
+const payment = {
+receipt: "SM-" + Date.now(),
+flat: flat,
+month: month,
+bill: bill,
+received: received,
+pending: bill - received,
+method: method,
+reference: reference,
+date: date,
+remarks: remarks,
+createdAt: new Date().toISOString()
+};
+
+payments.push(payment);
+
+localStorage.setItem(
+"smartSocietyPayments",
+JSON.stringify(payments)
+);
+
+alert("Payment Entry સફળતાપૂર્વક Save થઈ ગઈ.");
+
+document.getElementById("maintenanceBill").value = "";
+document.getElementById("maintenanceReceived").value = "";
+document.getElementById("maintenanceReference").value = "";
+document.getElementById("maintenanceRemarks").value = "";
+
+renderMaintenancePayments();
 }
 
 function changeLanguage(){
