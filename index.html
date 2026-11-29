@@ -549,6 +549,7 @@ document.getElementById("modules").style.display="none";
 document.getElementById("flatsSection").style.display="none";
 document.getElementById("maintenanceSection").style.display="block";
   loadMaintenanceFlats();
+  renderMaintenancePayments();
 document.getElementById("maintenanceSection").scrollIntoView({behavior:"smooth"});
 }
 function loadMaintenanceFlats(){
@@ -598,7 +599,28 @@ const settings = JSON.parse(saved);
 document.getElementById("maintenanceRate").value = settings.rate;
 document.getElementById("maintenanceDueDate").value = settings.dueDate || "";
 }
+function renderMaintenancePayments(){
+  const payments=JSON.parse(localStorage.getItem("smartSocietyPayments")||"[]");
+  const rows=document.getElementById("maintenancePaymentRows");
 
+  if(!rows)return;
+
+  if(payments.length===0){
+    rows.innerHTML='<tr><td colspan="6">હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.</td></tr>';
+    return;
+  }
+
+  rows.innerHTML=payments.slice().reverse().map(p=>`
+    <tr>
+      <td>${safe(p.receipt)}</td>
+      <td>B-${safe(p.flat)}</td>
+      <td>${safe(p.month)}</td>
+      <td>₹${Number(p.received).toFixed(2)}</td>
+      <td>${safe(p.method)}</td>
+      <td>${safe(p.date)}</td>
+    </tr>
+  `).join("");
+}
 function saveMaintenancePayment(){
 
 const flat = document.getElementById("maintenanceFlat").value;
