@@ -378,6 +378,7 @@ footer{text-align:center;padding:25px;color:#718096}
 <th>Date</th>
 </tr>
 </thead>
+  <th>Action</th>
 <tbody id="maintenancePaymentRows">
 <tr>
 <td colspan="6">હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.</td>
@@ -606,7 +607,7 @@ function renderMaintenancePayments(){
   if(!rows)return;
 
   if(payments.length===0){
-    rows.innerHTML='<tr><td colspan="6">હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.</td></tr>';
+    rows.innerHTML='<tr><td colspan="7">હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.</td></tr>';
     return;
   }
 
@@ -618,8 +619,25 @@ function renderMaintenancePayments(){
       <td>₹${Number(p.received).toFixed(2)}</td>
       <td>${safe(p.method)}</td>
       <td>${safe(p.date)}</td>
+      <td>
+        <button type="button" onclick="deleteMaintenancePayment('${p.receipt}')">
+          Delete
+        </button>
+      </td>
     </tr>
   `).join("");
+}
+
+function deleteMaintenancePayment(receipt){
+  if(!confirm("શું આ Payment Entry ખરેખર Delete કરવી છે?"))return;
+
+  const payments=JSON.parse(localStorage.getItem("smartSocietyPayments")||"[]");
+  const updated=payments.filter(p=>p.receipt!==receipt);
+
+  localStorage.setItem("smartSocietyPayments",JSON.stringify(updated));
+  renderMaintenancePayments();
+
+  alert("Payment Entry Delete થઈ ગઈ.");
 }
 function saveMaintenancePayment(){
 
@@ -674,10 +692,14 @@ JSON.stringify(payments)
 
 alert("Payment Entry સફળતાપૂર્વક Save થઈ ગઈ.");
 
-document.getElementById("maintenanceBill").value = "";
-document.getElementById("maintenanceReceived").value = "";
-document.getElementById("maintenanceReference").value = "";
-document.getElementById("maintenanceRemarks").value = "";
+document.getElementById("maintenanceFlat").value="";
+document.getElementById("maintenanceMonth").value="";
+document.getElementById("maintenanceBill").value="";
+document.getElementById("maintenanceReceived").value="";
+document.getElementById("maintenanceMethod").value="";
+document.getElementById("maintenanceReference").value="";
+document.getElementById("maintenancePaymentDate").value="";
+document.getElementById("maintenanceRemarks").value="";
 
 renderMaintenancePayments();
 }
