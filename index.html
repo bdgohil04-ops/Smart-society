@@ -738,7 +738,7 @@ function deleteMaintenancePayment(receipt){
   alert("Payment Entry Delete થઈ ગઈ.");
 }
 function saveMaintenancePayment(){
-
+alert("Save Button Working");
 const flat = document.getElementById("maintenanceFlat").value;
 const month = document.getElementById("maintenanceMonth").value;
 const bill = Number(document.getElementById("maintenanceBill").value);
@@ -831,6 +831,8 @@ document.getElementById("paymentMethodLabel").textContent=d.paymentMethod;
 document.getElementById("referenceLabel").textContent=d.reference;
 document.getElementById("paymentDateLabel").textContent=d.paymentDate;
 document.getElementById("remarksLabel").textContent=d.remarks;
+  document.getElementById("saveMaintenancePaymentButton").textContent=d.savePayment;
+document.getElementById("paymentHistoryTitle").textContent=d.paymentHistory;
   document.getElementById("maintenanceBill").placeholder=d.billAmount;
 document.getElementById("maintenanceReceived").placeholder=d.receivedAmount;
   document.getElementById("registerTitle").textContent=d.registerTitle;
