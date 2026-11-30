@@ -327,15 +327,15 @@ footer{text-align:center;padding:25px;color:#718096}
 <div class="maintenance-field">
 <label id="paymentMethodLabel">Payment Method</label>
 <select id="maintenanceMethod">
-<option value="">ચુકવણીનો પ્રકાર પસંદ કરો</option>
-<option value="Cash">Cash / રોકડ</option>
-<option value="UPI">UPI</option>
-<option value="Bank Transfer">Bank Transfer</option>
-<option value="NEFT">NEFT</option>
-<option value="IMPS">IMPS</option>
-<option value="RTGS">RTGS</option>
-<option value="Cheque">Cheque</option>
-<option value="Other">Other</option>
+<option value="" id="methodSelectOption">ચુકવણીનો પ્રકાર પસંદ કરો</option>
+<option value="Cash" id="methodCash">Cash / રોકડ</option>
+<option value="UPI" id="methodUPI">UPI</option>
+<option value="Bank Transfer" id="methodBank">Bank Transfer</option>
+<option value="NEFT" id="methodNEFT">NEFT</option>
+<option value="IMPS" id="methodIMPS">IMPS</option>
+<option value="RTGS" id="methodRTGS">RTGS</option>
+<option value="Cheque" id="methodCheque">Cheque</option>
+<option value="Other" id="methodOther">Other</option>
 </select>
 </div>
 
@@ -441,6 +441,15 @@ saveSettings:"Save Settings",
 newPayment:"New Payment Entry",
 selectFlat:"Select Flat",
 paymentMonth:"Payment Month",
+  methodSelect:"Select Payment Method",
+methodCash:"Cash",
+methodUPI:"UPI",
+methodBank:"Bank Transfer",
+methodNEFT:"NEFT",
+methodIMPS:"IMPS",
+methodRTGS:"RTGS",
+methodCheque:"Cheque",
+methodOther:"Other",
 billAmount:"Bill Amount",
 receivedAmount:"Received Amount",
 paymentMethod:"Payment Method",
@@ -525,6 +534,15 @@ paymentMonth:"ચુકવણીનો મહિનો",
 billAmount:"કુલ બિલની રકમ",
 receivedAmount:"મળેલી રકમ",
 paymentMethod:"ચુકવણીની રીત",
+  methodSelect:"ચુકવણીનો પ્રકાર પસંદ કરો",
+methodCash:"રોકડ",
+methodUPI:"UPI",
+methodBank:"બેંક ટ્રાન્સફર",
+methodNEFT:"NEFT",
+methodIMPS:"IMPS",
+methodRTGS:"RTGS",
+methodCheque:"ચેક",
+methodOther:"અન્ય",
 reference:"રેફરન્સ નંબર",
 paymentDate:"ચુકવણીની તારીખ",
 remarks:"નોંધ",
@@ -603,6 +621,15 @@ saveSettings:"सेटिंग्स सेव करें",
 newPayment:"नई भुगतान एंट्री",
 selectFlat:"फ्लैट चुनें",
 paymentMonth:"भुगतान का महीना",
+  methodSelect:"भुगतान का प्रकार चुनें",
+methodCash:"नकद",
+methodUPI:"UPI",
+methodBank:"बैंक ट्रांसफर",
+methodNEFT:"NEFT",
+methodIMPS:"IMPS",
+methodRTGS:"RTGS",
+methodCheque:"चेक",
+methodOther:"अन्य",
 billAmount:"कुल बिल राशि",
 receivedAmount:"प्राप्त राशि",
 paymentMethod:"भुगतान का तरीका",
@@ -828,6 +855,15 @@ document.getElementById("paymentMonthLabel").textContent=d.paymentMonth;
 document.getElementById("billAmountLabel").textContent=d.billAmount;
 document.getElementById("receivedAmountLabel").textContent=d.receivedAmount;
 document.getElementById("paymentMethodLabel").textContent=d.paymentMethod;
+  document.getElementById("methodSelectOption").textContent=d.methodSelect;
+document.getElementById("methodCash").textContent=d.methodCash;
+document.getElementById("methodUPI").textContent=d.methodUPI;
+document.getElementById("methodBank").textContent=d.methodBank;
+document.getElementById("methodNEFT").textContent=d.methodNEFT;
+document.getElementById("methodIMPS").textContent=d.methodIMPS;
+document.getElementById("methodRTGS").textContent=d.methodRTGS;
+document.getElementById("methodCheque").textContent=d.methodCheque;
+document.getElementById("methodOther").textContent=d.methodOther;
 document.getElementById("referenceLabel").textContent=d.reference;
 document.getElementById("paymentDateLabel").textContent=d.paymentDate;
 document.getElementById("remarksLabel").textContent=d.remarks;
