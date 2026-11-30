@@ -684,7 +684,7 @@ const dropdown = document.getElementById("maintenanceFlat");
 if(!dropdown) return;
 
 const d=translations[document.getElementById("language").value];
-dropdown.innerHTML='<option value="">'+d.selectFlat+'</option>';
+dropdown.innerHTML='<option value="" id="maintenanceFlatOption">'+d.selectFlat+'</option>';
 
 flats.forEach(flat=>{
 const option = document.createElement("option");
