@@ -369,13 +369,13 @@ footer{text-align:center;padding:25px;color:#718096}
 <table>
 <thead>
 <tr>
-<th>Receipt No.</th>
-<th>Flat</th>
-<th>Month</th>
-<th>Received</th>
-<th>Method</th>
-<th>Date</th>
-<th>Action</th>
+<th id="receiptNoHeader">Receipt No.</th>
+<th id="paymentFlatHeader">Flat</th>
+<th id="paymentMonthHeader">Month</th>
+<th id="paymentReceivedHeader">Received</th>
+<th id="paymentMethodHeader">Method</th>
+<th id="paymentDateHeader">Date</th>
+<th id="paymentActionHeader">Action</th>
 </tr>
 </thead>
 <tbody id="maintenancePaymentRows">
@@ -458,6 +458,14 @@ paymentDate:"Payment Date",
 remarks:"Remarks",
 savePayment:"Save Payment Entry",
 paymentHistory:"Payment History",
+  receiptNo:"Receipt No.",
+historyFlat:"Flat",
+historyMonth:"Month",
+historyReceived:"Received",
+historyMethod:"Method",
+historyDate:"Date",
+historyAction:"Action",
+  deletePayment:"Delete",
 receiptNo:"Receipt No.",
 flat:"Flat",
 month:"Month",
@@ -548,6 +556,14 @@ paymentDate:"ચુકવણીની તારીખ",
 remarks:"નોંધ",
 savePayment:"ચુકવણીની એન્ટ્રી સાચવો",
 paymentHistory:"ચુકવણીનો ઇતિહાસ",
+  receiptNo:"રસીદ નંબર",
+historyFlat:"ફ્લેટ",
+historyMonth:"મહિનો",
+historyReceived:"મેળવેલી રકમ",
+historyMethod:"ચુકવણીનો પ્રકાર",
+historyDate:"તારીખ",
+historyAction:"કાર્ય",
+  deletePayment:"ડિલીટ કરો",
 receiptNo:"રસીદ નંબર",
 flat:"ફ્લેટ",
 month:"મહિનો",
@@ -638,6 +654,14 @@ paymentDate:"भुगतान की तारीख",
 remarks:"टिप्पणी",
 savePayment:"भुगतान एंट्री सेव करें",
 paymentHistory:"भुगतान का इतिहास",
+  receiptNo:"रसीद नंबर",
+historyFlat:"फ्लैट",
+historyMonth:"महीना",
+historyReceived:"प्राप्त राशि",
+historyMethod:"भुगतान का तरीका",
+historyDate:"तारीख",
+historyAction:"कार्रवाई",
+  deletePayment:"डिलीट करें",
 receiptNo:"रसीद नंबर",
 flat:"फ्लैट",
 month:"महीना",
@@ -731,8 +755,10 @@ function renderMaintenancePayments(){
 
   if(!rows)return;
 
+  const d=translations[document.getElementById("language").value];
+
   if(payments.length===0){
-    rows.innerHTML='<tr><td colspan="7">હજુ કોઈ ચુકવણીની એન્ટ્રી નથી.</td></tr>';
+    rows.innerHTML='<tr><td colspan="7">'+d.noPaymentEntries+'</td></tr>';
     return;
   }
 
@@ -746,7 +772,7 @@ function renderMaintenancePayments(){
       <td>${safe(p.date)}</td>
       <td>
         <button type="button" onclick="deleteMaintenancePayment('${p.receipt}')">
-          Delete
+          ${d.deletePayment}
         </button>
       </td>
     </tr>
@@ -869,6 +895,13 @@ document.getElementById("paymentDateLabel").textContent=d.paymentDate;
 document.getElementById("remarksLabel").textContent=d.remarks;
   document.getElementById("saveMaintenancePaymentButton").textContent=d.savePayment;
 document.getElementById("paymentHistoryTitle").textContent=d.paymentHistory;
+  document.getElementById("receiptNoHeader").textContent=d.receiptNo;
+document.getElementById("paymentFlatHeader").textContent=d.historyFlat;
+document.getElementById("paymentMonthHeader").textContent=d.historyMonth;
+document.getElementById("paymentReceivedHeader").textContent=d.historyReceived;
+document.getElementById("paymentMethodHeader").textContent=d.historyMethod;
+document.getElementById("paymentDateHeader").textContent=d.historyDate;
+document.getElementById("paymentActionHeader").textContent=d.historyAction;
   document.getElementById("maintenanceBill").placeholder=d.billAmount;
 document.getElementById("maintenanceReceived").placeholder=d.receivedAmount;
   document.getElementById("registerTitle").textContent=d.registerTitle;
